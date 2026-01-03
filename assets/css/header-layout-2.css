@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+body{
+    font-family: "Lora", serif;
+    margin: auto;
+}
+
+.header-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #a8dd1266;
+    padding: 15px 15px;
+}
+.site-logo-wrapper a img {
+    max-width: 130px;
+    height: 130px;
+}
+nav.primary-nav .menu {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    align-items: center;
+    li{
+        a{
+            font-size: 30px;
+            text-transform: capitalize;
+            color: #0037ff;
+            text-decoration: none;
+        }
+    }
+}
+.header-button a {
+    font-size: 35px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 2px solid #0037ff;
+    padding: 5px 15px;
+    color: #0037ff;
+}
+
+/* submenu  */
+/* 1. Remove default list style & spacing */
+.menu-item,
+.sub-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Position parent relative for absolute dropdown */
+.menu-item-has-children {
+    position: relative;
+}
+
+/* 3. Style the links */
+.menu-item a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    background: #f8f8f8;
+}
+
+/* Hover effect on link */
+.menu-item a:hover {
+    background: #eee;
+}
+
+/* 4. Hide submenus by default */
+.sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%; /* below parent */
+    left: 0;
+    background: #f8f8f8;
+    min-width: 180px;
+    z-index: 9999;
+    border: 1px solid #ddd;
+}
+
+/* 5. Show submenu on hover */
+.menu-item-has-children:hover > .sub-menu {
+    display: block;
+}
+
+/* 6. Nested submenus (2nd / 3rd step) */
+.sub-menu .menu-item-has-children > .sub-menu {
+    top: 0;
+    left: 100%; /* right of parent submenu */
+}
+
+/* Optional: Submenu link hover */
+.sub-menu .menu-item a:hover {
+    background: #e0e0e0;
+}
+
+/* icon add  */
+.sub-menu .menu-item-has-children{
+    &::before{
+        content: ">";
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 30px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+  /* Make menu vertical */
+  .menu,
+  .menu ul {
+    position: static;
+    display: block;
+    width: 100%;
+  }
+
+  /* Hide submenus initially */
+  .sub-menu {
+    display: none;
+    position: static;
+    border: none;
+    background: #f9f9f9;
+  }
+
+  /* Add toggle button arrow */
+  .menu-item-has-children > a::after {
+    content: " ▾";
+    float: right;
+    margin-right: 10px;
+  }
+
+  /* Show submenu when parent has class 'open' */
+  .menu-item-has-children.open > .sub-menu {
+    display: block;
+  }
+}
