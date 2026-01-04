@@ -9,7 +9,7 @@ function creative_theme_logo_setup(){
 
     ?>
     <div class="site-logo-wrapper">
-        <?php the_custom_logo();?>
+        <?php apply_filters('creative_logo',the_custom_logo());?>
     </div>
     <?php
 }

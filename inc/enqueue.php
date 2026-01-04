@@ -2,7 +2,7 @@
 // register assets
 add_action('wp_enqueue_scripts','assets_register',5);
 function assets_register(){
-    wp_register_style( 'creative-base-css', get_theme_file_uri('assets/css/main.css'), wp_get_theme()->get('Version'),'all' );
+    wp_register_style( 'creative-base-css', get_theme_file_uri('assets/css/creative-base.css'), wp_get_theme()->get('Version'),'all' );
     wp_register_style( 'header-layout-1', get_theme_file_uri('assets/css/header-layout-1.css'), wp_get_theme()->get('Version'),'all' );
     wp_register_style( 'header-layout-2', get_theme_file_uri('assets/css/header-layout-2.css'), wp_get_theme()->get('Version'),'all' );
     wp_register_script( 'header-js', get_theme_file_uri('assets/js/header.js'), [],true );
