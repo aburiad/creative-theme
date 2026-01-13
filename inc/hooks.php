@@ -94,3 +94,5 @@ function creative_header_layout_two_render(){
     </div>
     <?php
 }
+
+// cpt register 

@@ -15,3 +15,14 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
+fetch(creativeData.rest_url, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-WP-Nonce': creativeData.nonce
+  },
+  body: JSON.stringify({
+    creative_header_layout_option: 'layout-2',
+    header_enabled: true
+  })
+});

@@ -27,6 +27,16 @@ function creative_enqueue_assets(){
         wp_enqueue_script('header-js');
     }
 
+    wp_localize_script(
+        'header-js',
+        'creativeData',
+        [
+            'rest_url' => rest_url( 'creative/v1/theme-settings' ),
+            'nonce'    => wp_create_nonce( 'wp_rest' ),
+        ]
+    );
+
+
     // dynamic css 
     $dynamic_css = creative_dynamic_css();
 
